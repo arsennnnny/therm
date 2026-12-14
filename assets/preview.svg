@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740">
+  <defs>
+    <linearGradient id="cpuArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gpuArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A3E635" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A3E635" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chartBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chartAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .ui { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Noto Sans Mono', 'Fira Code', ui-monospace, monospace; }
+      .sec { font-size: 10px; font-weight: 600; fill: #8B93A7; letter-spacing: 1.4px; }
+      .model { font-size: 13px; font-weight: 500; fill: #ECEFF4; }
+      .muted { font-size: 10px; fill: #555D70; }
+      .badge { font-size: 11px; fill: #8B93A7; }
+      .val { font-size: 12px; font-weight: 600; fill: #ECEFF4; }
+      .rowlbl { font-size: 11.5px; font-weight: 500; fill: #ECEFF4; }
+      .rowsub { font-size: 9px; fill: #555D70; }
+    </style>
+  </defs>
+
+  <!-- Window Frame -->
+  <rect x="0.75" y="0.75" width="1118.5" height="738.5" rx="14" fill="#0B0C0F" stroke="#232834" stroke-width="1.5"/>
+
+  <!-- Top Header -->
+  <circle cx="24" cy="28" r="5.5" fill="#4ADE80" opacity="0.22"/>
+  <circle cx="24" cy="28" r="3" fill="#4ADE80"/>
+  <text x="38" y="33" class="ui" font-size="14" font-weight="700" fill="#ECEFF4" letter-spacing="3">THERM</text>
+  <text x="118" y="32" class="ui" font-size="11" fill="#555D70">Intel Core i7-8700  ·  AMD Radeon RX 560  ·  Gigabyte Z370 UD3H</text>
+
+  <!-- Header right controls -->
+  <rect x="612" y="15" width="122" height="25" rx="7" fill="#0E1014" stroke="#1C202A"/>
+  <text x="673" y="31" text-anchor="middle" class="mono badge">RAM 7.7 / 16 GB</text>
+
+  <rect x="744" y="15" width="96" height="25" rx="8" fill="#13151A" stroke="#1E222B"/>
+  <rect x="747" y="18" width="29" height="19" rx="5" fill="#1D212B"/>
+  <text x="761" y="31" text-anchor="middle" class="mono" font-size="10.5" fill="#ECEFF4">1s</text>
+  <text x="792" y="31" text-anchor="middle" class="mono" font-size="10.5" fill="#555D70">2s</text>
+  <text x="822" y="31" text-anchor="middle" class="mono" font-size="10.5" fill="#555D70">5s</text>
+
+  <rect x="850" y="15" width="38" height="25" rx="8" fill="#13151A" stroke="#1E222B"/>
+  <text x="869" y="31" text-anchor="middle" class="ui" font-size="11" fill="#8B93A7">EN</text>
+
+  <rect x="898" y="15" width="104" height="25" rx="8" fill="#13151A" stroke="#1E222B"/>
+  <text x="950" y="31" text-anchor="middle" class="ui" font-size="11" fill="#8B93A7">Always on top</text>
+
+  <rect x="1012" y="15" width="90" height="25" rx="8" fill="#13151A" stroke="#1E222B"/>
+  <text x="1057" y="31" text-anchor="middle" class="ui" font-size="11" fill="#8B93A7">Reset peaks</text>
+
+  <!-- Profile Bar -->
+  <rect x="16" y="52" width="1088" height="42" rx="12" fill="#13151A" stroke="#1E222B"/>
+  <text x="30" y="77" class="ui sec">PROFILE</text>
+  <rect x="96" y="59" width="276" height="28" rx="9" fill="#0E1014" stroke="#191D26"/>
+  <text x="139" y="77" text-anchor="middle" class="ui" font-size="11.5" font-weight="600" fill="#8B93A7">☾  Silent</text>
+  <text x="232" y="77" text-anchor="middle" class="ui" font-size="11.5" font-weight="600" fill="#8B93A7">◈  Balanced</text>
+  <rect x="282" y="62" width="87" height="22" rx="7" fill="#251E12" stroke="#54401C"/>
+  <text x="325" y="77" text-anchor="middle" class="ui" font-size="11.5" font-weight="600" fill="#F59E0B">▲  Gaming</text>
+  <text x="1088" y="77" text-anchor="end" class="mono" font-size="10.5" fill="#8B93A7">CPU Max Performance  ·  GPU Full Power  ·  Active Cooling</text>
+
+  <!-- Row 1: CPU Hero Card -->
+  <rect x="16" y="106" width="537" height="202" rx="14" fill="#13151A" stroke="#1E222B"/>
+  <text x="32" y="129" class="ui sec">PROCESSOR</text>
+  <text x="32" y="147" class="ui model">Intel Core i7-8700</text>
+  <rect x="292" y="119" width="96" height="23" rx="7" fill="#0E1014" stroke="#1C202A"/>
+  <text x="340" y="134" text-anchor="middle" class="mono badge">Fan 804 RPM</text>
+  <rect x="394" y="119" width="142" height="23" rx="7" fill="#0E1014" stroke="#1C202A"/>
+  <text x="465" y="134" text-anchor="middle" class="mono badge">7%  ·  4.01 GHz</text>
+
+  <!-- CPU Radial Gauge -->
+  <path d="M 55 266 A 48 48 0 1 1 139 266" fill="none" stroke="#1E222B" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M 55 266 A 48 48 0 0 1 88 193" fill="none" stroke="#4ADE80" stroke-width="11" stroke-linecap="round" opacity="0.16"/>
+  <path d="M 55 266 A 48 48 0 0 1 88 193" fill="none" stroke="#4ADE80" stroke-width="5.5" stroke-linecap="round"/>
+  <text x="97" y="246" text-anchor="middle" class="mono" font-size="27" font-weight="600" fill="#ECEFF4">42°</text>
+  <text x="97" y="276" text-anchor="middle" class="mono" font-size="9" fill="#555D70">↓40°  ↑42°</text>
+
+  <!-- CPU Sparkline -->
+  <line x1="176" y1="205" x2="536" y2="205" stroke="#1B1F28" stroke-width="1"/>
+  <path d="M 176 196 C 240 196, 300 194, 370 194 C 420 194, 440 176, 480 176 C 505 176, 520 176, 536 176 L 536 205 L 176 205 Z" fill="url(#cpuArea)"/>
+  <path d="M 176 196 C 240 196, 300 194, 370 194 C 420 194, 440 176, 480 176 C 505 176, 520 176, 536 176" fill="none" stroke="#4ADE80" stroke-width="1.8"/>
+  <circle cx="536" cy="176" r="4.5" fill="#4ADE80" opacity="0.25"/>
+  <circle cx="536" cy="176" r="2.3" fill="#4ADE80"/>
+
+  <!-- CPU Core Pills (3x2) -->
+  <g transform="translate(176, 214)">
+    <rect x="0" y="0" width="116" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="9" y="16" class="ui muted">Core 0</text><text x="107" y="16" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#55C5BA">37°</text>
+    <rect x="9" y="24" width="98" height="4" rx="2" fill="#1D212B"/><rect x="9" y="24" width="36" height="4" rx="2" fill="#55C5BA"/>
+
+    <rect x="122" y="0" width="116" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="131" y="16" class="ui muted">Core 1</text><text x="229" y="16" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#4ADE80">42°</text>
+    <rect x="131" y="24" width="98" height="4" rx="2" fill="#1D212B"/><rect x="131" y="24" width="42" height="4" rx="2" fill="#4ADE80"/>
+
+    <rect x="244" y="0" width="116" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="253" y="16" class="ui muted">Core 2</text><text x="351" y="16" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#55C5BA">38°</text>
+    <rect x="253" y="24" width="98" height="4" rx="2" fill="#1D212B"/><rect x="253" y="24" width="38" height="4" rx="2" fill="#55C5BA"/>
+
+    <rect x="0" y="42" width="116" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="9" y="58" class="ui muted">Core 3</text><text x="107" y="58" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#5BBAD4">36°</text>
+    <rect x="9" y="66" width="98" height="4" rx="2" fill="#1D212B"/><rect x="9" y="66" width="35" height="4" rx="2" fill="#5BBAD4"/>
+
+    <rect x="122" y="42" width="116" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="131" y="58" class="ui muted">Core 4</text><text x="229" y="58" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#5BBAD4">36°</text>
+    <rect x="131" y="66" width="98" height="4" rx="2" fill="#1D212B"/><rect x="131" y="66" width="35" height="4" rx="2" fill="#5BBAD4"/>
+
+    <rect x="244" y="42" width="116" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="253" y="58" class="ui muted">Core 5</text><text x="351" y="58" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#60A5FA">35°</text>
+    <rect x="253" y="66" width="98" height="4" rx="2" fill="#1D212B"/><rect x="253" y="66" width="34" height="4" rx="2" fill="#60A5FA"/>
+  </g>
+
+  <!-- Row 1: GPU Hero Card -->
+  <rect x="567" y="106" width="537" height="202" rx="14" fill="#13151A" stroke="#1E222B"/>
+  <text x="583" y="129" class="ui sec">GRAPHICS</text>
+  <text x="583" y="147" class="ui model">AMD Radeon RX 560</text>
+  <rect x="926" y="119" width="162" height="23" rx="7" fill="#0E1014" stroke="#1C202A"/>
+  <text x="1007" y="134" text-anchor="middle" class="mono badge">0%  ·  VRAM 1.3/4 GB</text>
+
+  <!-- GPU Radial Gauge -->
+  <path d="M 606 266 A 48 48 0 1 1 690 266" fill="none" stroke="#1E222B" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M 606 266 A 48 48 0 0 1 666 196" fill="none" stroke="#A3E635" stroke-width="11" stroke-linecap="round" opacity="0.16"/>
+  <path d="M 606 266 A 48 48 0 0 1 666 196" fill="none" stroke="#A3E635" stroke-width="5.5" stroke-linecap="round"/>
+  <text x="648" y="246" text-anchor="middle" class="mono" font-size="27" font-weight="600" fill="#ECEFF4">53°</text>
+  <text x="648" y="276" text-anchor="middle" class="mono" font-size="9" fill="#555D70">↓52°  ↑53°</text>
+
+  <!-- GPU Sparkline -->
+  <line x1="727" y1="205" x2="1087" y2="205" stroke="#1B1F28" stroke-width="1"/>
+  <path d="M 727 186 C 790 186, 840 186, 872 178 C 905 178, 960 184, 1020 180 C 1055 180, 1072 178, 1087 178 L 1087 205 L 727 205 Z" fill="url(#gpuArea)"/>
+  <path d="M 727 186 C 790 186, 840 186, 872 178 C 905 178, 960 184, 1020 180 C 1055 180, 1072 178, 1087 178" fill="none" stroke="#A3E635" stroke-width="1.8"/>
+  <circle cx="1087" cy="178" r="4.5" fill="#A3E635" opacity="0.25"/>
+  <circle cx="1087" cy="178" r="2.3" fill="#A3E635"/>
+
+  <!-- GPU Stat Tiles (2x2) -->
+  <g transform="translate(727, 214)">
+    <rect x="0" y="0" width="177" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="10" y="14" class="ui muted">Fan</text><text x="10" y="29" class="mono val">0 RPM (Stop)</text>
+
+    <rect x="183" y="0" width="177" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="193" y="14" class="ui muted">Power</text><text x="193" y="29" class="mono val">9.9 / 80 W</text>
+
+    <rect x="0" y="42" width="177" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="10" y="56" class="ui muted">Core Clock</text><text x="10" y="71" class="mono val">1182 MHz</text>
+
+    <rect x="183" y="42" width="177" height="36" rx="8" fill="#0E1014" stroke="#191D26"/>
+    <text x="193" y="56" class="ui muted">Voltage</text><text x="193" y="71" class="mono val">0.893 V</text>
+  </g>
+
+  <!-- Row 2: Unified Interactive Timeline Chart -->
+  <rect x="16" y="320" width="1088" height="172" rx="14" fill="#13151A" stroke="#1E222B"/>
+  <text x="32" y="343" class="ui sec">TEMPERATURE TIMELINE</text>
+  <text x="188" y="343" class="ui muted">hover chart for details</text>
+
+  <!-- Legend pills -->
+  <rect x="716" y="329" width="84" height="22" rx="7" fill="#0E1014" stroke="#252B38"/>
+  <text x="758" y="344" text-anchor="middle" class="mono" font-size="10.5" fill="#60A5FA">● CPU 42°</text>
+  <rect x="806" y="329" width="84" height="22" rx="7" fill="#0E1014" stroke="#252B38"/>
+  <text x="848" y="344" text-anchor="middle" class="mono" font-size="10.5" fill="#F59E0B">● GPU 53°</text>
+  <rect x="896" y="329" width="90" height="22" rx="7" fill="#0E1014" stroke="#252B38"/>
+  <text x="941" y="344" text-anchor="middle" class="mono" font-size="10.5" fill="#34D399">● Disk 51°</text>
+  <rect x="992" y="329" width="96" height="22" rx="7" fill="#0E1014" stroke="#252B38"/>
+  <text x="1040" y="344" text-anchor="middle" class="mono" font-size="10.5" fill="#A78BFA">● Board 39°</text>
+
+  <!-- Gridlines & Y labels -->
+  <g class="mono" font-size="8.5" fill="#555D70">
+    <text x="58" y="370" text-anchor="end">70°</text><line x1="66" y1="367" x2="1086" y2="367" stroke="#1A1E27" stroke-dasharray="3,3"/>
+    <text x="58" y="395" text-anchor="end">60°</text><line x1="66" y1="392" x2="1086" y2="392" stroke="#1A1E27" stroke-dasharray="3,3"/>
+    <text x="58" y="420" text-anchor="end">50°</text><line x1="66" y1="417" x2="1086" y2="417" stroke="#1A1E27" stroke-dasharray="3,3"/>
+    <text x="58" y="445" text-anchor="end">40°</text><line x1="66" y1="442" x2="1086" y2="442" stroke="#1A1E27" stroke-dasharray="3,3"/>
+    <text x="58" y="470" text-anchor="end">30°</text><line x1="66" y1="467" x2="1086" y2="467" stroke="#1A1E27"/>
+    <text x="66" y="482">-60s</text><text x="576" y="482" text-anchor="middle">-30s</text><text x="1086" y="482" text-anchor="end">now</text>
+  </g>
+
+  <!-- Curves -->
+  <path d="M 66 410 C 260 409, 440 413, 620 410 C 800 408, 960 410, 1086 410 L 1086 467 L 66 467 Z" fill="url(#chartAmber)"/>
+  <path d="M 66 410 C 260 409, 440 413, 620 410 C 800 408, 960 410, 1086 410" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+  <path d="M 66 416 C 320 416, 650 414, 1086 415" fill="none" stroke="#34D399" stroke-width="1.8"/>
+  <path d="M 66 443 C 300 443, 640 443, 860 443 C 920 443, 945 436, 1086 436 L 1086 467 L 66 467 Z" fill="url(#chartBlue)"/>
+  <path d="M 66 443 C 300 443, 640 443, 860 443 C 920 443, 945 436, 1086 436" fill="none" stroke="#60A5FA" stroke-width="1.8"/>
+  <path d="M 66 446 C 420 445, 760 445, 1086 445" fill="none" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="1086" cy="410" r="2.6" fill="#F59E0B"/>
+  <circle cx="1086" cy="415" r="2.6" fill="#34D399"/>
+  <circle cx="1086" cy="436" r="2.6" fill="#60A5FA"/>
+  <circle cx="1086" cy="445" r="2.6" fill="#A78BFA"/>
+
+  <!-- Row 3: Bottom 3 Cards -->
+  <rect x="16" y="504" width="354" height="220" rx="14" fill="#13151A" stroke="#1E222B"/>
+  <text x="32" y="527" class="ui sec">MOTHERBOARD</text>
+  <text x="354" y="527" text-anchor="end" class="ui muted">Gigabyte Z370 UD3H</text>
+  <g transform="translate(32, 546)">
+    <text y="0" class="ui rowlbl">System 1</text><text y="11" class="mono rowsub">it8628 · temp1</text>
+    <rect x="122" y="-1" width="136" height="4" rx="2" fill="#1D212B"/><rect x="122" y="-1" width="44" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="1" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#60A5FA">29.0°</text>
+
+    <text y="32" class="ui rowlbl">Chipset (PCH)</text><text y="43" class="mono rowsub">it8628 · temp2</text>
+    <rect x="122" y="31" width="136" height="4" rx="2" fill="#1D212B"/><rect x="122" y="31" width="52" height="4" rx="2" fill="#5AB7DC"/>
+    <text x="322" y="33" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#5AB7DC">34.0°</text>
+
+    <text y="64" class="ui rowlbl">CPU Socket</text><text y="75" class="mono rowsub">it8628 · temp3</text>
+    <rect x="122" y="63" width="136" height="4" rx="2" fill="#1D212B"/><rect x="122" y="63" width="46" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="65" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#60A5FA">30.0°</text>
+
+    <text y="96" class="ui rowlbl">PCIe Zone</text><text y="107" class="mono rowsub">it8628 · temp4</text>
+    <rect x="122" y="95" width="136" height="4" rx="2" fill="#1D212B"/><rect x="122" y="95" width="50" height="4" rx="2" fill="#5BB5DF"/>
+    <text x="322" y="97" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#5BB5DF">33.0°</text>
+
+    <text y="128" class="ui rowlbl">VRM MOS</text><text y="139" class="mono rowsub">it8628 · temp5</text>
+    <rect x="122" y="127" width="136" height="4" rx="2" fill="#1D212B"/><rect x="122" y="127" width="60" height="4" rx="2" fill="#53CBB2"/>
+    <text x="322" y="129" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#53CBB2">39.0°</text>
+
+    <text y="160" class="ui rowlbl">System 2</text><text y="171" class="mono rowsub">it8628 · temp6</text>
+    <rect x="122" y="159" width="136" height="4" rx="2" fill="#1D212B"/><rect x="122" y="159" width="40" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="161" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#60A5FA">27.0°</text>
+  </g>
+
+  <rect x="383" y="504" width="354" height="220" rx="14" fill="#13151A" stroke="#1E222B"/>
+  <text x="399" y="527" class="ui sec">STORAGE</text>
+  <text x="721" y="527" text-anchor="end" class="ui muted">NVMe · SMART</text>
+  <g transform="translate(399, 546)">
+    <text y="0" class="ui rowlbl">NE-256 2280</text><text y="11" class="mono rowsub">NVMe · hwmon</text>
+    <rect x="132" y="-1" width="126" height="4" rx="2" fill="#1D212B"/><rect x="132" y="-1" width="70" height="4" rx="2" fill="#8CD95C"/>
+    <text x="322" y="1" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#8CD95C">50.9°</text>
+
+    <text y="32" class="ui rowlbl">KINGSTON SA400</text><text y="43" class="mono rowsub">SSD · SMART</text>
+    <rect x="132" y="31" width="126" height="4" rx="2" fill="#1D212B"/><rect x="132" y="31" width="42" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="33" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#60A5FA">25.9°</text>
+
+    <text y="64" class="ui rowlbl">TOSHIBA HDWD110</text><text y="75" class="mono rowsub">HDD · SMART</text>
+    <rect x="132" y="63" width="126" height="4" rx="2" fill="#1D212B"/><rect x="132" y="63" width="54" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="65" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#60A5FA">28.9°</text>
+
+    <line x1="0" y1="90" x2="322" y2="90" stroke="#1B1F28"/>
+    <text y="109" class="ui sec">ACPI &amp; THERMAL ZONES</text>
+
+    <text y="130" class="ui rowlbl">ACPI Zone 1</text><text y="141" class="mono rowsub">acpitz · temp1</text>
+    <rect x="132" y="129" width="126" height="4" rx="2" fill="#1D212B"/><rect x="132" y="129" width="24" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#60A5FA">16.8°</text>
+
+    <text y="160" class="ui rowlbl">ACPI Zone 2</text><text y="171" class="mono rowsub">acpitz · temp2</text>
+    <rect x="132" y="159" width="126" height="4" rx="2" fill="#1D212B"/><rect x="132" y="159" width="38" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="161" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#60A5FA">27.8°</text>
+  </g>
+
+  <rect x="750" y="504" width="354" height="220" rx="14" fill="#13151A" stroke="#1E222B"/>
+  <text x="766" y="527" class="ui sec">FANS</text>
+  <text x="1088" y="527" text-anchor="end" class="ui muted">+4 idle (0 RPM)</text>
+  <g transform="translate(766, 546)">
+    <text y="0" class="ui rowlbl">GPU Fan</text><text y="11" class="mono rowsub">amdgpu · Zero-RPM</text>
+    <rect x="122" y="-1" width="126" height="4" rx="2" fill="#1D212B"/>
+    <text x="322" y="1" text-anchor="end" class="mono val">0 RPM</text>
+
+    <text y="32" class="ui rowlbl">CPU / System 1</text><text y="43" class="mono rowsub">it8628 · fan1</text>
+    <rect x="122" y="31" width="126" height="4" rx="2" fill="#1D212B"/><rect x="122" y="31" width="40" height="4" rx="2" fill="#60A5FA"/>
+    <text x="322" y="33" text-anchor="end" class="mono val">804 RPM</text>
+
+    <line x1="0" y1="60" x2="322" y2="60" stroke="#1B1F28"/>
+    <text y="79" class="ui sec">VOLTAGES</text>
+    <text x="322" y="79" text-anchor="end" class="ui muted">hwmon</text>
+
+    <rect x="0" y="90" width="158" height="24" rx="7" fill="#0E1014" stroke="#191D26"/>
+    <text x="8" y="106" class="ui" font-size="10" fill="#8B93A7">Vcore</text><text x="150" y="106" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#ECEFF4">1.16 V</text>
+
+    <rect x="164" y="90" width="158" height="24" rx="7" fill="#0E1014" stroke="#191D26"/>
+    <text x="172" y="106" class="ui" font-size="10" fill="#8B93A7">GPU vddgfx</text><text x="314" y="106" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#ECEFF4">0.89 V</text>
+
+    <rect x="0" y="120" width="158" height="24" rx="7" fill="#0E1014" stroke="#191D26"/>
+    <text x="8" y="136" class="ui" font-size="10" fill="#8B93A7">+3.3V SB</text><text x="150" y="136" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#ECEFF4">3.38 V</text>
+
+    <rect x="164" y="120" width="158" height="24" rx="7" fill="#0E1014" stroke="#191D26"/>
+    <text x="172" y="136" class="ui" font-size="10" fill="#8B93A7">CMOS Bat</text><text x="314" y="136" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#ECEFF4">3.10 V</text>
+
+    <rect x="0" y="150" width="158" height="24" rx="7" fill="#0E1014" stroke="#191D26"/>
+    <text x="8" y="166" class="ui" font-size="10" fill="#8B93A7">DRAM</text><text x="150" y="166" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#ECEFF4">1.20 V</text>
+
+    <rect x="164" y="150" width="158" height="24" rx="7" fill="#0E1014" stroke="#191D26"/>
+    <text x="172" y="166" class="ui" font-size="10" fill="#8B93A7">VRIN · in1</text><text x="314" y="166" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#ECEFF4">2.03 V</text>
+  </g>
+</svg>
