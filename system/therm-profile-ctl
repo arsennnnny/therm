@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Universal Linux performance profile controller for THERM (silent | balanced | gaming).
+
+Supports:
+- CPU: Intel (intel_pstate), AMD (amd-pstate / acpi-cpufreq), ARM/generic cpufreq
+- GPU: AMD (amdgpu DRM sysfs, optional OverDrive via /etc/therm/config.json), NVIDIA (nvidia-smi)
+- Power Daemons: power-profiles-daemon (powerprofilesctl) / tuned (tuned-adm)
+
+Usage:
+    therm-profile-ctl get
+    therm-profile-ctl set <silent|balanced|gaming>
+"""
+
+from __future__ import annotations
+
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict
+
+STATE_FILE = Path("/var/lib/therm-profile")
+CONFIG_FILE = Path("/etc/therm/config.json")
+VALID_PROFILES = ("silent", "balanced", "gaming")
+
+PSTATE_DIR = Path("/sys/devices/system/cpu/intel_pstate")
+CPUFREQ_BOOST = Path("/sys/devices/system/cpu/cpufreq/boost")
+
+
+def _read_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+def _write(path: Path, value: str) -> bool:
+    try:
+        path.write_text(f"{value}\n", encoding="ascii")
+        return True
+    except OSError:
+        return False
+
+
+def _load_config() -> Dict[str, Any]:
+    defaults: Dict[str, Any] = {
+        "silent_cpu_max_pct": 55,
+        "silent_gpu_power_ratio": 0.50,
+        "gaming_amd_sclk_od": 0,
+        "gaming_amd_mclk_od": 0,
+    }
+    try:
+        data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            defaults.update(data)
+    except Exception:
+        pass
+    return defaults
+
+
+def _find_amd_cards() -> list[Path]:
+    cards: list[Path] = []
+    for p in sorted(glob.glob("/sys/class/drm/card*/device")):
+        dp = Path(p)
+        if _read_text(dp / "vendor").lower() == "0x1002" and (dp / "power_dpm_force_performance_level").exists():
+            cards.append(dp)
+    return cards
+
+
+def _find_amd_hwmon(card: Path) -> Path | None:
+    for p in sorted(glob.glob(str(card / "hwmon" / "hwmon*"))):
+        return Path(p)
+    return None
+
+
+def _set_cpu_epp(epp: str) -> None:
+    for p in sorted(glob.glob("/sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference")):
+        avail = _read_text(Path(p).parent / "energy_performance_available_preferences").split()
+        if not avail or epp in avail:
+            _write(Path(p), epp)
+
+
+def _set_cpu_governor(preferred: tuple[str, ...]) -> None:
+    for p in sorted(glob.glob("/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor")):
+        gp = Path(p)
+        avail = _read_text(gp.parent / "scaling_available_governors").split()
+        for gov in preferred:
+            if not avail or gov in avail:
+                _write(gp, gov)
+                break
+
+
+def _set_cpufreq_max_ratio(ratio: float) -> None:
+    ratio = max(0.35, min(1.0, ratio))
+    for cpu_dir in sorted(glob.glob("/sys/devices/system/cpu/cpu*/cpufreq")):
+        cp = Path(cpu_dir)
+        try:
+            lo = int(_read_text(cp / "cpuinfo_min_freq"))
+            hi = int(_read_text(cp / "cpuinfo_max_freq"))
+            target = hi if ratio >= 0.99 else max(lo, int(hi * ratio))
+            _write(cp / "scaling_max_freq", str(target))
+        except ValueError:
+            continue
+
+
+def _sync_power_daemon(profile: str) -> None:
+    if shutil.which("powerprofilesctl"):
+        ppd_map = {"silent": "power-saver", "balanced": "balanced", "gaming": "performance"}
+        subprocess.run(
+            ["powerprofilesctl", "set", ppd_map[profile]],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=3,
+            check=False,
+        )
+    elif shutil.which("tuned-adm"):
+        tuned_map = {"silent": "powersave", "balanced": "balanced", "gaming": "throughput-performance"}
+        subprocess.run(
+            ["tuned-adm", "profile", tuned_map[profile]],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+            check=False,
+        )
+
+
+def _apply_nvidia_power(profile: str, silent_ratio: float) -> None:
+    if not shutil.which("nvidia-smi"):
+        return
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=index,power.min_limit,power.default_limit,power.max_limit", "--format=csv,noheader,nounits"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=2.0,
+        ).strip()
+        for line in out.splitlines():
+            parts = [x.strip() for x in line.split(",")]
+            if len(parts) < 4:
+                continue
+            idx = parts[0]
+            pmin, pdef, pmax = float(parts[1]), float(parts[2]), float(parts[3])
+            if profile == "silent":
+                target = max(pmin, min(pdef, round(pdef * silent_ratio)))
+            elif profile == "gaming":
+                target = pmax
+            else:
+                target = pdef
+            subprocess.run(
+                ["nvidia-smi", "-i", idx, "-pl", f"{target:.0f}"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=2.0,
+                check=False,
+            )
+    except Exception:
+        pass
+
+
+def get_profile() -> str:
+    val = _read_text(STATE_FILE).lower()
+    if val in VALID_PROFILES:
+        return val
+    if PSTATE_DIR.exists() and _read_text(PSTATE_DIR / "no_turbo") == "1":
+        return "silent"
+    if CPUFREQ_BOOST.exists() and _read_text(CPUFREQ_BOOST) == "0":
+        return "silent"
+    return "balanced"
+
+
+def apply_profile(profile: str) -> int:
+    if profile not in VALID_PROFILES:
+        print(f"Invalid profile: {profile}", file=sys.stderr)
+        return 2
+    if os.geteuid() != 0:
+        print("Root privileges required to change profile.", file=sys.stderr)
+        return 1
+
+    cfg = _load_config()
+    silent_pct = max(35, min(80, int(cfg["silent_cpu_max_pct"])))
+    silent_gpu_ratio = max(0.35, min(0.85, float(cfg["silent_gpu_power_ratio"])))
+    sclk_od = max(0, min(15, int(cfg["gaming_amd_sclk_od"])))
+    mclk_od = max(0, min(15, int(cfg["gaming_amd_mclk_od"])))
+
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(f"{profile}\n", encoding="utf-8")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, STATE_FILE)
+
+    _sync_power_daemon(profile)
+
+    if PSTATE_DIR.exists():
+        if profile == "silent":
+            _write(PSTATE_DIR / "no_turbo", "1")
+            _write(PSTATE_DIR / "max_perf_pct", str(silent_pct))
+            _set_cpu_epp("power")
+        elif profile == "balanced":
+            _write(PSTATE_DIR / "no_turbo", "0")
+            _write(PSTATE_DIR / "max_perf_pct", "100")
+            _set_cpu_epp("balance_performance")
+        else:
+            _write(PSTATE_DIR / "no_turbo", "0")
+            _write(PSTATE_DIR / "max_perf_pct", "100")
+            _set_cpu_epp("performance")
+    else:
+        if profile == "silent":
+            if CPUFREQ_BOOST.exists():
+                _write(CPUFREQ_BOOST, "0")
+            _set_cpu_governor(("powersave", "conservative", "schedutil"))
+            _set_cpu_epp("power")
+            _set_cpufreq_max_ratio(silent_pct / 100.0)
+        elif profile == "balanced":
+            if CPUFREQ_BOOST.exists():
+                _write(CPUFREQ_BOOST, "1")
+            _set_cpu_governor(("schedutil", "ondemand", "powersave"))
+            _set_cpu_epp("balance_performance")
+            _set_cpufreq_max_ratio(1.0)
+        else:
+            if CPUFREQ_BOOST.exists():
+                _write(CPUFREQ_BOOST, "1")
+            _set_cpu_governor(("performance", "schedutil"))
+            _set_cpu_epp("performance")
+            _set_cpufreq_max_ratio(1.0)
+
+    for card in _find_amd_cards():
+        hwmon = _find_amd_hwmon(card)
+        if profile == "silent":
+            _write(card / "power_dpm_force_performance_level", "auto")
+            if (card / "pp_sclk_od").exists():
+                _write(card / "pp_sclk_od", "0")
+            if (card / "pp_mclk_od").exists():
+                _write(card / "pp_mclk_od", "0")
+            _write(card / "power_dpm_force_performance_level", "low")
+            if hwmon and (hwmon / "power1_cap").exists():
+                try:
+                    pdef = int(_read_text(hwmon / "power1_cap_default") or _read_text(hwmon / "power1_cap"))
+                    pmin = int(_read_text(hwmon / "power1_cap_min") or "0")
+                    cap = max(pmin, int(pdef * silent_gpu_ratio))
+                    _write(hwmon / "power1_cap", str(cap))
+                except ValueError:
+                    pass
+        elif profile == "balanced":
+            _write(card / "power_dpm_force_performance_level", "auto")
+            if (card / "pp_sclk_od").exists():
+                _write(card / "pp_sclk_od", "0")
+            if (card / "pp_mclk_od").exists():
+                _write(card / "pp_mclk_od", "0")
+            if hwmon and (hwmon / "power1_cap").exists():
+                pdef = _read_text(hwmon / "power1_cap_default")
+                if pdef:
+                    _write(hwmon / "power1_cap", pdef)
+        else:
+            _write(card / "power_dpm_force_performance_level", "auto")
+            if (card / "pp_sclk_od").exists():
+                _write(card / "pp_sclk_od", str(sclk_od))
+            if (card / "pp_mclk_od").exists():
+                _write(card / "pp_mclk_od", str(mclk_od))
+            if hwmon and (hwmon / "power1_cap").exists():
+                pmax = _read_text(hwmon / "power1_cap_max") or _read_text(hwmon / "power1_cap_default")
+                if pmax:
+                    _write(hwmon / "power1_cap", pmax)
+
+    _apply_nvidia_power(profile, silent_gpu_ratio)
+
+    print(profile)
+    return 0
+
+
+def main() -> int:
+    if len(sys.argv) == 2 and sys.argv[1] == "get":
+        print(get_profile())
+        return 0
+    if len(sys.argv) == 3 and sys.argv[1] == "set":
+        return apply_profile(sys.argv[2].strip().lower())
+    print("Usage: therm-profile-ctl get | set <silent|balanced|gaming>", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

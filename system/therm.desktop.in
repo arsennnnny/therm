@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=THERM
+Name[ru]=Термомонитор
+GenericName=Hardware Thermal Monitor
+GenericName[ru]=Монитор температур ПК
+Comment=Minimalist dark hardware thermal monitor & performance profile switcher
+Comment[ru]=Минималистичный монитор температур CPU, GPU, материнской платы и накопителей
+Exec=@EXEC_PATH@
+Icon=@ICON_PATH@
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=thermal-monitor
+StartupNotify=false

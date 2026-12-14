@@ -1,0 +1,12 @@
+[Unit]
+Description=THERM CPU Thermal Frequency Guard (intel_pstate / cpufreq)
+After=systemd-modules-load.service lm_sensors.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/therm-thermal-guard.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
