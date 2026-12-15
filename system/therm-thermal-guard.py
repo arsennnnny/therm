@@ -135,6 +135,11 @@ def apply_cpu_limit(pct: int, boost_off: bool, use_intel_pstate: bool) -> None:
         nt = 1 if boost_off else 0
         if read_int(NO_TURBO, -1) != nt:
             write_int(NO_TURBO, nt)
+        # Ensure min_perf_pct never blocks thermal throttling below gaming floor
+        min_p = PSTATE_DIR / "min_perf_pct"
+        cur_min = read_int(min_p, 17)
+        if cur_min > pct:
+            write_int(min_p, max(17, pct - 5))
         if read_int(MAX_PERF_PCT, -1) != pct:
             write_int(MAX_PERF_PCT, pct)
         return

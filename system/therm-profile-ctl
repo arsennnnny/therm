@@ -48,6 +48,7 @@ def _write(path: Path, value: str) -> bool:
 def _load_config() -> Dict[str, Any]:
     defaults: Dict[str, Any] = {
         "silent_cpu_max_pct": 55,
+        "gaming_cpu_min_pct": 70,
         "silent_gpu_power_ratio": 0.50,
         "gaming_amd_sclk_od": 0,
         "gaming_amd_mclk_od": 0,
@@ -181,10 +182,12 @@ def apply_profile(profile: str) -> int:
 
     cfg = _load_config()
     silent_pct = max(35, min(80, int(cfg["silent_cpu_max_pct"])))
+    gaming_min_pct = max(20, min(85, int(cfg["gaming_cpu_min_pct"])))
     silent_gpu_ratio = max(0.35, min(0.85, float(cfg["silent_gpu_power_ratio"])))
     sclk_od = max(0, min(15, int(cfg["gaming_amd_sclk_od"])))
     mclk_od = max(0, min(15, int(cfg["gaming_amd_mclk_od"])))
 
+    # Write state file atomically first so daemons react immediately
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = STATE_FILE.with_suffix(".tmp")
     tmp.write_text(f"{profile}\n", encoding="utf-8")
@@ -193,18 +196,33 @@ def apply_profile(profile: str) -> int:
 
     _sync_power_daemon(profile)
 
+    # ── CPU Control (Intel intel_pstate OR AMD/generic cpufreq) ─────────
     if PSTATE_DIR.exists():
+        hwp_boost = PSTATE_DIR / "hwp_dynamic_boost"
         if profile == "silent":
+            _set_cpu_governor(("powersave",))
             _write(PSTATE_DIR / "no_turbo", "1")
+            _write(PSTATE_DIR / "min_perf_pct", "17")
             _write(PSTATE_DIR / "max_perf_pct", str(silent_pct))
+            if hwp_boost.exists():
+                _write(hwp_boost, "0")
             _set_cpu_epp("power")
         elif profile == "balanced":
+            _set_cpu_governor(("powersave",))
             _write(PSTATE_DIR / "no_turbo", "0")
+            _write(PSTATE_DIR / "min_perf_pct", "17")
             _write(PSTATE_DIR / "max_perf_pct", "100")
+            if hwp_boost.exists():
+                _write(hwp_boost, "0")
             _set_cpu_epp("balance_performance")
         else:
+            # Max responsiveness for gaming: hold >= base clock floor + HWP dynamic boost
             _write(PSTATE_DIR / "no_turbo", "0")
             _write(PSTATE_DIR / "max_perf_pct", "100")
+            _write(PSTATE_DIR / "min_perf_pct", str(gaming_min_pct))
+            if hwp_boost.exists():
+                _write(hwp_boost, "1")
+            _set_cpu_governor(("performance",))
             _set_cpu_epp("performance")
     else:
         if profile == "silent":
@@ -226,6 +244,7 @@ def apply_profile(profile: str) -> int:
             _set_cpu_epp("performance")
             _set_cpufreq_max_ratio(1.0)
 
+    # ── AMD GPU Control (never touches pwm1_enable to preserve Zero-RPM) ─
     for card in _find_amd_cards():
         hwmon = _find_amd_hwmon(card)
         if profile == "silent":
@@ -264,6 +283,7 @@ def apply_profile(profile: str) -> int:
                 if pmax:
                     _write(hwmon / "power1_cap", pmax)
 
+    # ── NVIDIA GPU Power Cap (if proprietary driver present) ────────────
     _apply_nvidia_power(profile, silent_gpu_ratio)
 
     print(profile)
